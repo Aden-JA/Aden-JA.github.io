@@ -505,7 +505,8 @@
   const viewport = document.getElementById("carouselViewport");
 
   let activeFilter = "all";
-  let viewMode = "slider";
+  let viewMode = "grid";
+  shell.classList.toggle("is-grid", viewMode === "grid");
   let currentSlide = 0;
   let visibleProjects = [...PROJECTS];
 
