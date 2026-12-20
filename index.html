@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aden Jos Anil — Electrical &amp; Electronics Engineering</title>
+  <meta name="description" content="2nd-year B.Tech EEE student at VIT Chennai focused on power protection, motor diagnostics, machine design, FPGA/RTL design, and embedded systems." />
+  <meta name="theme-color" content="#080c12" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top scroll progress indicator -->
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Full-viewport interactive background canvas -->
+  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- Floating glassmorphic navigation -->
+  <header class="nav-shell">
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#top" class="nav-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Aden-JA</span>
+      </a>
+
+      <div class="nav-links" data-pill-group>
+        <span class="sliding-pill" aria-hidden="true"></span>
+        <a href="#top" class="nav-link is-active" data-nav="top">Overview</a>
+        <a href="#projects" class="nav-link" data-nav="projects">Projects</a>
+        <a href="#stack" class="nav-link" data-nav="stack">Stack</a>
+        <a href="#about" class="nav-link" data-nav="about">Focus</a>
+      </div>
+
+      <a href="https://github.com/Aden-JA" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        <span>GitHub</span>
+        <span aria-hidden="true">&#8599;</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- FULL-SCREEN HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal is-visible">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>B.TECH EEE &middot; VIT CHENNAI &middot; YEAR 02</span>
+          </div>
+
+          <h1 class="hero-title">
+            Aden Jos <span class="accent-text">Anil</span>
+          </h1>
+
+          <p class="hero-subtitle">Electrical &amp; Electronics Engineering</p>
+
+          <div class="focus-rotator" aria-live="polite">
+            <span class="focus-bar" aria-hidden="true"></span>
+            <div class="focus-window">
+              <div class="focus-track" id="focusTrack">
+                <span class="focus-item"><strong>Power Protection</strong> <em>//</em> Fault Detection</span>
+                <span class="focus-item is-em"><strong>FPGA / RTL Design</strong> <em>//</em> Tang Nano 9K</span>
+                <span class="focus-item"><strong>Motor Diagnostics</strong> <em>//</em> Analog Circuits</span>
+                <span class="focus-item is-em"><strong>Embedded Systems</strong> <em>//</em> STM32 &middot; 8051</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="hero-lead">
+            Building protection relays, analog diagnostic circuits, synthesizable Verilog RTL blocks,
+            and simulation models grounded in hardware verification.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="https://github.com/Aden-JA" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              <span>github.com/Aden-JA</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-item">
+              <span class="telemetry-val">06</span>
+              <span class="telemetry-lbl">PROJECTS</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-val">10</span>
+              <span class="telemetry-lbl">CORE TOOLS</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-val">27 MHz</span>
+              <span class="telemetry-lbl">FPGA SOC</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-val">50 Hz</span>
+              <span class="telemetry-lbl">POWER / MOTOR</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Live Oscilloscope Panel -->
+        <div class="hero-scope reveal is-visible">
+          <div class="scope-card spotlight-card">
+            <div class="scope-head">
+              <div class="scope-channels">
+                <span class="ch-badge"><i class="dot-cyan"></i>CH1 <span id="ch1Label">50Hz</span></span>
+                <span class="ch-badge"><i class="dot-em"></i>CH2 <span id="ch2Label">ARC</span></span>
+              </div>
+              <span class="scope-run"><i class="pulse-dot"></i>LIVE</span>
+            </div>
+
+            <div class="scope-screen">
+              <canvas id="scopeCanvas" width="520" height="270" aria-label="Interactive engineering waveform visualizer"></canvas>
+            </div>
+
+            <div class="scope-modes" data-pill-group role="tablist" aria-label="Waveform mode">
+              <span class="sliding-pill" aria-hidden="true"></span>
+              <button type="button" class="scope-tab is-active" data-mode="fault" role="tab" aria-selected="true">HIF Arc</button>
+              <button type="button" class="scope-tab" data-mode="vibration" role="tab" aria-selected="false">Motor Vib</button>
+              <button type="button" class="scope-tab" data-mode="uart" role="tab" aria-selected="false">UART AA&middot;55</button>
+              <button type="button" class="scope-tab" data-mode="rtl" role="tab" aria-selected="false">RTL Bus</button>
+            </div>
+
+            <div class="scope-foot">
+              <span id="scopeReadoutLeft">CLK <strong>27.0 MHz</strong></span>
+              <span id="scopeReadoutMid">MODE <strong>HIF DISTORTION</strong></span>
+              <span class="status-ok">NOMINAL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#projects" class="scroll-cue" aria-label="Scroll to projects">
+        <span class="scroll-line"></span>
+        <span>SCROLL</span>
+      </a>
+    </section>
+
+    <!-- INFINITE SLIDING MARQUEE -->
+    <div class="ticker-band" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span class="t-cyan">VERILOG</span><i></i>
+          <span>ICARUS VERILOG</span><i></i>
+          <span>GOWIN EDA</span><i></i>
+          <span class="t-em">TANG NANO 9K</span><i></i>
+          <span>STM32</span><i></i>
+          <span>8051 &middot; KEIL &micro;VISION</span><i></i>
+          <span class="t-cyan">MATLAB</span><i></i>
+          <span>SIMULINK</span><i></i>
+          <span class="t-em">LTSPICE</span><i></i>
+          <span>PYTHON</span><i></i>
+          <span>POWER PROTECTION</span><i></i>
+          <span>MOTOR DIAGNOSTICS</span><i></i>
+          <span class="t-cyan">FPGA / RTL</span><i></i>
+        </div>
+        <div class="ticker-group">
+          <span class="t-cyan">VERILOG</span><i></i>
+          <span>ICARUS VERILOG</span><i></i>
+          <span>GOWIN EDA</span><i></i>
+          <span class="t-em">TANG NANO 9K</span><i></i>
+          <span>STM32</span><i></i>
+          <span>8051 &middot; KEIL &micro;VISION</span><i></i>
+          <span class="t-cyan">MATLAB</span><i></i>
+          <span>SIMULINK</span><i></i>
+          <span class="t-em">LTSPICE</span><i></i>
+          <span>PYTHON</span><i></i>
+          <span>POWER PROTECTION</span><i></i>
+          <span>MOTOR DIAGNOSTICS</span><i></i>
+          <span class="t-cyan">FPGA / RTL</span><i></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS SECTION WITH SLIDER / GRID + FILTER TABS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker"><span class="kicker-idx">01</span> / SELECTED PROJECTS</p>
+            <h2 class="section-title">Engineering builds &amp; software systems</h2>
+          </div>
+
+          <div class="section-controls">
+            <!-- Category filter tabs -->
+            <div class="segmented" data-pill-group id="projectFilters" role="tablist" aria-label="Filter projects">
+              <span class="sliding-pill" aria-hidden="true"></span>
+              <button type="button" class="seg-btn is-active" data-filter="all">All</button>
+              <button type="button" class="seg-btn" data-filter="power">Power &amp; Analog</button>
+              <button type="button" class="seg-btn" data-filter="fpga">FPGA / RTL</button>
+              <button type="button" class="seg-btn" data-filter="software">Software</button>
+            </div>
+
+            <!-- View toggle -->
+            <div class="segmented view-toggle" data-pill-group id="viewToggle" role="tablist" aria-label="Project layout">
+              <span class="sliding-pill" aria-hidden="true"></span>
+              <button type="button" class="seg-btn is-active" data-view="slider">Slider</button>
+              <button type="button" class="seg-btn" data-view="grid">Grid</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slider / Grid Viewport -->
+        <div class="carousel-shell reveal" id="carouselShell">
+          <div class="carousel-viewport" id="carouselViewport">
+            <div class="carousel-track" id="projectsTrack"></div>
+          </div>
+
+          <div class="carousel-bar" id="carouselBar">
+            <div class="carousel-dots" id="carouselDots" aria-label="Slide pagination"></div>
+            <div class="carousel-nav">
+              <span class="slide-counter" id="slideCounter">01 / 06</span>
+              <button type="button" class="icon-btn" id="prevSlide" aria-label="Previous project">&larr;</button>
+              <button type="button" class="icon-btn" id="nextSlide" aria-label="Next project">&rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STACK & HARDWARE SECTION -->
+    <section id="stack" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker is-em"><span class="kicker-idx">02</span> / STACK &amp; HARDWARE</p>
+            <h2 class="section-title">Tools, boards &amp; simulation workflow</h2>
+          </div>
+
+          <div class="segmented" data-pill-group id="stackFilters" role="tablist" aria-label="Filter stack">
+            <span class="sliding-pill" aria-hidden="true"></span>
+            <button type="button" class="seg-btn is-active" data-stack="all">All (10)</button>
+            <button type="button" class="seg-btn" data-stack="hdl">HDL &amp; Hardware</button>
+            <button type="button" class="seg-btn" data-stack="sim">Simulation &amp; Analysis</button>
+          </div>
+        </div>
+
+        <div class="stack-grid reveal" id="stackGrid"></div>
+
+        <!-- Animated Workflow Pipeline -->
+        <div class="workflow-bar reveal">
+          <div class="workflow-step">
+            <span class="wf-num">01</span>
+            <span class="wf-title">Model</span>
+            <span class="wf-sub">MATLAB &middot; Simulink</span>
+          </div>
+          <div class="workflow-wire"><span></span></div>
+          <div class="workflow-step">
+            <span class="wf-num">02</span>
+            <span class="wf-title">Simulate</span>
+            <span class="wf-sub">LTspice &middot; Python</span>
+          </div>
+          <div class="workflow-wire"><span></span></div>
+          <div class="workflow-step">
+            <span class="wf-num">03</span>
+            <span class="wf-title">Verify</span>
+            <span class="wf-sub">Icarus Verilog &middot; Testbenches</span>
+          </div>
+          <div class="workflow-wire"><span></span></div>
+          <div class="workflow-step">
+            <span class="wf-num">04</span>
+            <span class="wf-title">Synthesize</span>
+            <span class="wf-sub">Gowin EDA &middot; Tang Nano 9K</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOCUS AREAS / PROFILE SECTION -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker"><span class="kicker-idx">03</span> / FOCUS AREAS</p>
+            <h2 class="section-title">What I work on</h2>
+          </div>
+        </div>
+
+        <div class="about-layout reveal">
+          <div class="focus-cards">
+            <article class="focus-card spotlight-card">
+              <span class="fc-num">01</span>
+              <div>
+                <h3>Power Protection</h3>
+                <p>High-impedance fault detection, arc distortion analysis, and model-based tripping logic.</p>
+              </div>
+            </article>
+            <article class="focus-card spotlight-card">
+              <span class="fc-num">02</span>
+              <div>
+                <h3>Motor Diagnostics</h3>
+                <p>Analog signal conditioning, noise filtering, and threshold-based vibration alerting at 50 Hz.</p>
+              </div>
+            </article>
+            <article class="focus-card spotlight-card">
+              <span class="fc-num">03</span>
+              <div>
+                <h3>Machine Design</h3>
+                <p>Electrical machine fundamentals, operating behavior, and fault-tolerant instrumentation.</p>
+              </div>
+            </article>
+            <article class="focus-card spotlight-card">
+              <span class="fc-num">04</span>
+              <div>
+                <h3>FPGA / RTL Design</h3>
+                <p>Synthesizable Verilog modules, UART packet framing, FSMs, FIFOs, and self-checking testbenches.</p>
+              </div>
+            </article>
+            <article class="focus-card spotlight-card">
+              <span class="fc-num">05</span>
+              <div>
+                <h3>Embedded Systems</h3>
+                <p>Bare-metal microcontroller interfacing across STM32 and 8051 (Keil &micro;Vision) toolchains.</p>
+              </div>
+            </article>
+          </div>
+
+          <aside class="profile-panel spotlight-card">
+            <div class="profile-top">
+              <span class="pulse-dot"></span>
+              <span>PROFILE CARD</span>
+            </div>
+            <h3>Aden Jos Anil</h3>
+            <p class="profile-role">2nd-year B.Tech, Electrical &amp; Electronics Engineering<br />VIT Chennai</p>
+            <dl class="profile-meta">
+              <div><dt>Handle</dt><dd>@Aden-JA</dd></div>
+              <div><dt>Primary HDL</dt><dd>Verilog</dd></div>
+              <div><dt>Board</dt><dd>Tang Nano 9K</dd></div>
+              <div><dt>Analysis</dt><dd>MATLAB / LTspice</dd></div>
+            </dl>
+            <div class="profile-actions">
+              <a href="https://github.com/Aden-JA" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+                <span>View GitHub Profile</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+              <a href="https://github.com/Aden-JA?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-full">
+                <span>Browse Repositories</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>ADEN JOS ANIL &middot; VIT CHENNAI &middot; EEE</span>
+      </div>
+      <div class="footer-links">
+        <a href="#top">Overview</a>
+        <a href="#projects">Projects</a>
+        <a href="#stack">Stack</a>
+        <a href="https://github.com/Aden-JA" target="_blank" rel="noopener noreferrer">github.com/Aden-JA &#8599;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDING PROJECT DETAIL DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="projectDrawer" aria-hidden="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <span class="drawer-kicker" id="drawerKicker">PROJECT 01</span>
+      <button type="button" class="icon-btn" id="drawerClose" aria-label="Close project details">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-visual" id="drawerVisual"></div>
+      <h3 class="drawer-title" id="drawerTitle"></h3>
+      <p class="drawer-summary" id="drawerSummary"></p>
+      <div class="drawer-tags" id="drawerTags"></div>
+      <dl class="drawer-specs" id="drawerSpecs"></dl>
+    </div>
+    <div class="drawer-foot">
+      <a href="#" id="drawerLink" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+        <span>Open Repository on GitHub</span>
+        <span aria-hidden="true">&#8599;</span>
+      </a>
+    </div>
+  </aside>
+
+  <script src="./app.js"></script>
+</body>
+</html>
