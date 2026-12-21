@@ -1447,6 +1447,7 @@ main,
 }
 
 /* Continuous top-to-bottom light scan */
+/* Continuous top-to-bottom soft light sheen */
 .scan-line {
   position: absolute;
   left: 0;
@@ -1458,9 +1459,8 @@ main,
     transparent 0%,
     rgba(56, 189, 248, 0.08) 45%,
     rgba(56, 189, 248, 0.35) 92%,
-    rgba(52, 211, 153, 0.85) 100%
+    rgba(52, 211, 153, 0.6) 100%
   );
-  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.45);
   pointer-events: none;
   z-index: 2;
   animation: scanLoop 5s linear infinite;
