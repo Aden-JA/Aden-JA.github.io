@@ -1460,7 +1460,6 @@ main,
     rgba(56, 189, 248, 0.35) 92%,
     rgba(52, 211, 153, 0.85) 100%
   );
-  border-bottom: 2px solid rgba(56, 189, 248, 0.9);
   box-shadow: 0 4px 16px rgba(56, 189, 248, 0.45);
   pointer-events: none;
   z-index: 2;
