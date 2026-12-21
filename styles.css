@@ -1463,7 +1463,7 @@ main,
   box-shadow: 0 4px 16px rgba(56, 189, 248, 0.45);
   pointer-events: none;
   z-index: 2;
-  animation: scanLoop 3s linear infinite;
+  animation: scanLoop 5s linear infinite;
 }
 
 @keyframes scanLoop {
