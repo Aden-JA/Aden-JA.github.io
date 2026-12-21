@@ -1445,41 +1445,37 @@ main,
   transform: scale(1.03);
 }
 
+/* Continuous top-to-bottom light scan */
 .scan-line {
   position: absolute;
   left: 0;
   right: 0;
-  top: 0;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, #38bdf8, #34d399, transparent);
-  box-shadow: 0 0 18px 4px rgba(56, 189, 248, 0.55);
-  opacity: 0;
+  top: -35%;
+  height: 35%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(56, 189, 248, 0.08) 45%,
+    rgba(56, 189, 248, 0.35) 92%,
+    rgba(52, 211, 153, 0.85) 100%
+  );
+  border-bottom: 2px solid rgba(56, 189, 248, 0.9);
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.45);
   pointer-events: none;
-  animation: scanSweep 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+  z-index: 2;
+  animation: scanLoop 3s linear infinite;
 }
 
-@keyframes photoReveal {
+@keyframes scanLoop {
   0% {
-    opacity: 0.2;
-    transform: scale(1.06);
-    clip-path: inset(0 0 100% 0);
-    filter: grayscale(40%) contrast(1.1);
+    top: -35%;
+    opacity: 0;
   }
-  100% {
+  10% {
     opacity: 1;
-    transform: scale(1);
-    clip-path: inset(0 0 0 0);
-    filter: grayscale(0%) contrast(1);
-  }
-}
-
-@keyframes scanSweep {
-  0% {
-    top: 0%;
-    opacity: 0.95;
   }
   90% {
-    opacity: 0.9;
+    opacity: 1;
   }
   100% {
     top: 100%;
