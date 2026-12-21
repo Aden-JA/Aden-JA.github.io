@@ -106,38 +106,20 @@
           </div>
         </div>
 
-        <!-- Interactive Live Oscilloscope Panel -->
+        <!-- Profile Photo Panel -->
         <div class="hero-scope reveal is-visible">
-          <div class="scope-card spotlight-card">
-            <div class="scope-head">
-              <div class="scope-channels">
-                <span class="ch-badge"><i class="dot-cyan"></i>CH1 <span id="ch1Label">50Hz</span></span>
-                <span class="ch-badge"><i class="dot-em"></i>CH2 <span id="ch2Label">ARC</span></span>
-              </div>
-              <span class="scope-run"><i class="pulse-dot"></i>LIVE</span>
-            </div>
-
-            <div class="scope-screen">
-              <canvas id="scopeCanvas" width="520" height="270" aria-label="Interactive engineering waveform visualizer"></canvas>
-            </div>
-
-            <div class="scope-modes" data-pill-group role="tablist" aria-label="Waveform mode">
-              <span class="sliding-pill" aria-hidden="true"></span>
-              <button type="button" class="scope-tab is-active" data-mode="fault" role="tab" aria-selected="true">HIF Arc</button>
-              <button type="button" class="scope-tab" data-mode="vibration" role="tab" aria-selected="false">Motor Vib</button>
-              <button type="button" class="scope-tab" data-mode="uart" role="tab" aria-selected="false">UART AA&middot;55</button>
-              <button type="button" class="scope-tab" data-mode="rtl" role="tab" aria-selected="false">RTL Bus</button>
-            </div>
-
-            <div class="scope-foot">
-              <span id="scopeReadoutLeft">CLK <strong>27.0 MHz</strong></span>
-              <span id="scopeReadoutMid">MODE <strong>HIF DISTORTION</strong></span>
-              <span class="status-ok">NOMINAL</span>
+          <div class="scope-card spotlight-card" style="padding: 14px;">
+            <div style="border-radius: 14px; overflow: hidden; border: 1px solid rgba(56, 189, 248, 0.2); aspect-ratio: 1 / 1; background: #0d131c;">
+              <img
+                src="./profile.jpg"
+                alt="Aden Jos Anil"
+                style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;"
+              />
             </div>
           </div>
         </div>
-      </div>
 
+        
       <a href="#projects" class="scroll-cue" aria-label="Scroll to projects">
         <span class="scroll-line"></span>
         <span>SCROLL</span>
