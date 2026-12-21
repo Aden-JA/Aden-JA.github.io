@@ -1412,12 +1412,19 @@ main,
 }
 
 /* Profile photo reveal animation */
+.hero-scope .scope-card {
+  max-width: 320px;
+  width: 100%;
+  margin: 0 auto;
+}
+
 .photo-frame {
   position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid rgba(56, 189, 248, 0.25);
-  aspect-ratio: 1 / 1;
   background: #0d131c;
 }
 
